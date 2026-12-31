@@ -1,0 +1,45 @@
+# Local notes and environments
+*.md
+!/README.md
+/.venv-*/
+
+# Local experiments, notes and generated reports
+/local/
+/.scratch/
+/research/
+/plans/
+/reports/
+/results/
+/runs/
+/artifacts/
+/checkpoints/
+/models/
+*.ipynb
+*.log
+*.safetensors
+*.gguf
+*.npz
+*.npy
+*.metallib
+*.air
+
+# Editor state
+.idea/
+.vscode/
+.DS_Store
+
+# Python builds, environments and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/

@@ -1,0 +1,20 @@
+MLX Metal Kernels
+
+The sparse attention implementation in mlx_metal_kernels/metal/qsa_group4.metal
+adapts vllm-project/vllm-metal at 31d4205a09b9822a03a106f81095bc002d5d2159.
+Changes include specialized four-token loads, direct query and output transfers,
+contiguous and paged cache support, and bounds and alignment handling.
+Later changes prefetch the next K/V tile, stage K/V separately for each SIMD
+group's dimensions, and optionally split a row.
+mlx_metal_kernels/metal/qsa_merge.metal adapts the upstream reduce kernel.
+The upstream reference kernels in benchmarks/reference are unmodified.
+https://github.com/vllm-project/vllm-metal/tree/31d4205a09b9822a03a106f81095bc002d5d2159/vllm_metal/metal/kernels_v2
+
+These files include portions adapted from mlx-vlm, copyright 2025 Prince Canuma.
+The applicable MIT license notice is retained in the relevant source files.
+
+mlx_metal_kernels/selection.py and mlx_metal_kernels/metal/qsa_select.metal are
+an independent implementation of the group selection rule used by the Qwen4
+module of mlx-vlm 0.8.1. They return the same group IDs.
+
+The Apache License 2.0 is included in LICENSE.
